@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amistad especial, Julieta 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #caffbf, #fdffb6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+.container{
+    text-align:center;
+    padding:25px;
+    width:90%;
+    max-width:480px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:12px 22px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    background:#ffb3c1;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    margin-bottom:20px;
+}
+
+button:hover{
+    transform: scale(1.1);
+}
+
+h1{
+    color:#ff6f91;
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.gif{
+    width:160px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.message{
+    font-size:16px;
+    line-height:1.6;
+    color:#444;
+    white-space:pre-wrap;
+    opacity:0;
+    transition: opacity 1s;
+}
+
+.corazon{
+    position:absolute;
+    font-size:22px;
+    animation: caer 5s linear infinite;
+}
+
+@keyframes caer{
+    0%{transform:translateY(-100px);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="inicio">
+    <button id="boton">Haz clic aquí Julieta 💖</button>
+    <div class="card" id="carta" style="display:none;">
+        <h1>Feliz dia de la amistad, Julii 💗</h1>
+        <img class="gif" src="https://media.tenor.com/PZfnKM9WfggAAAAj/cute.gif" alt="GIF amistoso">
+        <p class="message" id="mensaje"></p>
+    </div>
+</div>
+
+<script>
+// Mensaje largo y emotivo para Julieta
+const texto = `Julii…  
+
+Aunque nos conocemos desde hace solo dos años, tu amistad ha sido un regalo increíble. Eres alguien siempre amigable, con un corazón enorme y dispuesta a ayudar a los demás sin esperar nada a cambio.  
+
+Gracias por estar presente en los buenos y malos momentos, por tus palabras de ánimo y por hacer que cada encuentro sea divertido y memorable. Tu alegría y tu generosidad hacen que todos a tu alrededor se sientan especiales, y yo me siento afortunada de tenerte como amiga.  
+
+Espero que este día te recuerde lo importante que eres y lo mucho que valoro nuestra amistad. ¡Te quiero mucho y siempre desearé verte feliz y logrando todo lo que sueñas! 💕`;
+
+let i = 0;
+
+// Función máquina de escribir
+function escribir(){
+    const mensaje = document.getElementById("mensaje");
+    if(i < texto.length){
+        mensaje.textContent += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 30);
+    }
+}
+
+// Botón inicial
+document.getElementById("boton").addEventListener("click", function(){
+    document.getElementById("boton").style.display="none";
+    const carta = document.getElementById("carta");
+    carta.style.display="block";
+    setTimeout(()=>{ carta.querySelector('.message').style.opacity=1; }, 100);
+    escribir();
+});
+
+// Corazones cayendo suavemente
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.fontSize = Math.random()*25 + 15 + "px";
+    document.body.appendChild(corazon);
+    setTimeout(()=>{ corazon.remove(); }, 5000);
+}
+setInterval(crearCorazon, 400);
+</script>
+
+</body>
+</html>
